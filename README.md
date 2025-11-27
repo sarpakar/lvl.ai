@@ -436,6 +436,61 @@ For support and questions:
 - Check the documentation in each application's README
 - Review the API documentation for endpoint details
 
+## 📊 Analytics Dashboard (New Feature)
+
+### Overview
+
+The Analytics Dashboard provides comprehensive insights into user productivity, task completion patterns, and gamification progress. This feature was added to enhance the platform's ability to help users understand their performance over time.
+
+### Features
+
+- **Level & XP Progress**: Visual progress bar showing current level, XP earned, and progress to next level
+- **Task Statistics Grid**: Overview cards showing total tasks, completed tasks, in-progress tasks, and overdue tasks
+- **Completion Rate**: Circular progress indicator displaying overall task completion percentage
+- **Streak Tracking**: Current and longest completion streaks with visual calendar of recent activity
+- **Priority Breakdown**: Task distribution by priority (Low, Medium, High, Urgent) with completion rates
+- **XP History Chart**: Bar chart showing daily XP earnings over the selected time period
+- **Productivity Summary**: Weekly averages for tasks created, completed, and XP earned
+- **Period Selector**: Toggle between 7, 30, and 90-day views
+
+### API Endpoints
+
+| Method | Endpoint | Description | Access |
+|--------|----------|-------------|---------|
+| GET | `/api/analytics/overview` | Get comprehensive analytics overview | Private |
+| GET | `/api/analytics/productivity` | Get productivity trends (supports `?days=` param) | Private |
+| GET | `/api/analytics/priority-breakdown` | Get task breakdown by priority | Private |
+| GET | `/api/analytics/streaks` | Get streak data and active days | Private |
+| GET | `/api/analytics/tags` | Get task analytics by tags | Private |
+| GET | `/api/analytics/xp-history` | Get XP earning history (supports `?days=` param) | Private |
+
+### Files Changed/Added
+
+**Backend:**
+- `backend/src/routes/analyticsRoutes.ts` (NEW) - Analytics API routes with 6 endpoints
+- `backend/src/routes/api.ts` (MODIFIED) - Added analytics route mounting
+
+**Frontend:**
+- `frontend/src/lib/api/analytics.ts` (NEW) - TypeScript interfaces and API client
+- `frontend/src/app/analytics/page.tsx` (NEW) - Analytics dashboard React page
+- `frontend/src/app/friends/page.tsx` (NEW) - Friends management page
+- `frontend/src/app/settings/page.tsx` (NEW) - User settings page
+
+### How to Verify
+
+1. Start the backend and frontend servers (see Quick Start above)
+2. Log in to the application
+3. Click "Analytics" in the sidebar navigation
+4. View your productivity metrics, XP history, task breakdown, and streak data
+5. Use the period selector (7/30/90 days) to change the time range
+
+### Technical Implementation
+
+- **Backend**: Express.js routes with MongoDB aggregation for analytics calculations
+- **Frontend**: React page with responsive grid layout using Tailwind CSS
+- **Type Safety**: Full TypeScript interfaces for all API responses
+- **State Management**: React hooks (useState, useEffect) for data fetching and UI state
+
 ## 🗺️ Roadmap
 
 ### Planned Features
